@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p dist/src/data
           cp index.html dist/
-          cp src/app.js src/styles.css dist/src/
+          cp src/app.js src/analytics.js src/analytics-config.js src/styles.css dist/src/
           cp src/data/products.json dist/src/data/
 
       - name: Upload Pages artifact

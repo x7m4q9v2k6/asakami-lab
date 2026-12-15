@@ -53,12 +53,21 @@ function render(data) {
   document.querySelector("#quiz").addEventListener("submit", (event) => {
     event.preventDefault();
     const concern = new FormData(event.currentTarget).get("concern");
+    window.asagamiAnalytics?.track("diagnosis_submit", { concern });
     const selected = products.filter((product) => product.concerns.includes(concern));
     document.querySelector("#resultReason").textContent = `${categoryNames[selected[0]?.category] ?? "該当カテゴリ"}から、掲載順に候補を表示しています。価格・内容・注意事項を比べてご検討ください。`;
     document.querySelector("#resultCards").innerHTML = selected.length ? selected.map((product) => productCard(product, true)).join("") : '<p class="load-error">この条件の商品は現在掲載されていません。</p>';
     const result = document.querySelector("#result"); result.hidden = false; result.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest(".product-link[href]");
+  if (!link) return;
+  const card = link.closest("[data-product-id]");
+  if (!card) return;
+  window.asagamiAnalytics?.track("affiliate_click", { product_id: card.dataset.productId });
+});
 
 document.querySelector("#resetQuiz").addEventListener("click", () => {
   document.querySelector("#quiz").reset();
