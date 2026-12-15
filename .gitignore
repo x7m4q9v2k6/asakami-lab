@@ -1,0 +1,14 @@
+# Temporary files, including rendered PDF previews
+tmp/
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor and local environment files
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
