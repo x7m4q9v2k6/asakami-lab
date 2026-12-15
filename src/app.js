@@ -1,4 +1,4 @@
-const DATA_URL = "./src/data/products.json?v=20261215-2";
+const DATA_URL = "./src/data/products.json?v=20261215-3";
 const yen = new Intl.NumberFormat("ja-JP");
 const categoryNames = { dryer: "ドライヤー", iron: "ヘアアイロン", "haircare-set": "ヘアケアセット", "hair-oil": "ヘアオイル", shampoo: "シャンプー" };
 const safeText = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -14,9 +14,10 @@ function productCard(product, compact = false) {
   const specs = product.specs.map((spec) => `<li>${safeText(spec)}</li>`).join("");
   const cautions = product.cautions.length ? `<p class="caution"><b>確認事項</b>${product.cautions.map(safeText).join("・")}</p>` : "";
   const kind = product.category === "hair-oil" ? "HAIR OIL" : product.category === "shampoo" ? "SHAMPOO" : product.category === "haircare-set" ? "HAIR CARE SET" : product.category === "iron" ? "HAIR IRON" : "HAIR DRYER";
+  const hasAffiliateLink = product.affiliate_url && product.affiliate_url !== "TODO_A8_LINK" && product.affiliate_url.startsWith("https://");
   return `<article class="product-card tone-${safeText(product.accent)}${compact ? " compact-product" : ""}" data-product-id="${safeText(product.id)}">
     <div class="product-art" aria-hidden="true"><div class="product-shape shape-${safeText(product.accent)}"></div><span class="art-product-kind">${kind}</span><span class="art-product-caption">商品画像は許諾確認後に掲載</span></div>
-    <div class="product-content"><div class="product-kicker"><span>${safeText(product.brand)} · ${safeText(categoryNames[product.category])}</span><span class="pr-badge">PR予定</span></div><h3>${safeText(product.name)}</h3><div class="price">¥${yen.format(product.price_jpy)}<small>税込・掲載価格</small></div><p class="checked">価格確認日：${priceDate(product.price_checked_at)}</p><p class="product-price-note">${safeText(product.price_note)}</p><ul class="spec-list">${specs}</ul><p class="for-whom"><b>選ぶ目安</b>${safeText(product.target)}</p>${cautions}${purchaseAction(product)}</div>
+    <div class="product-content"><div class="product-kicker"><span>${safeText(product.brand)} · ${safeText(categoryNames[product.category])}</span><span class="pr-badge">${hasAffiliateLink ? "PR" : "リンク準備中"}</span></div><h3>${safeText(product.name)}</h3><div class="price">¥${yen.format(product.price_jpy)}<small>税込・掲載価格</small></div><p class="checked">価格確認日：${priceDate(product.price_checked_at)}</p><p class="product-price-note">${safeText(product.price_note)}</p><ul class="spec-list">${specs}</ul><p class="for-whom"><b>選ぶ目安</b>${safeText(product.target)}</p>${cautions}${purchaseAction(product)}</div>
   </article>`;
 }
 
