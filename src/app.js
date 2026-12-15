@@ -1,4 +1,4 @@
-const DATA_URL = "./src/data/products.json?v=20261215-3";
+const DATA_URL = "./src/data/products.json?v=20261215-4";
 const yen = new Intl.NumberFormat("ja-JP");
 const categoryNames = { dryer: "ドライヤー", iron: "ヘアアイロン", "haircare-set": "ヘアケアセット", "hair-oil": "ヘアオイル", shampoo: "シャンプー" };
 const safeText = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -7,7 +7,8 @@ const priceDate = (value) => value ? `${value.slice(0, 4)}年${Number(value.slic
 function purchaseAction(product) {
   const url = product.affiliate_url;
   if (url && url !== "TODO_A8_LINK" && url.startsWith("https://")) return `<a class="product-link" href="${safeText(url)}" target="_blank" rel="sponsored noopener noreferrer">販売ページを確認 <span aria-hidden="true">↗</span><small>広告・PR</small></a>`;
-  return `<span class="product-link is-pending" aria-disabled="true">リンク設定予定 <span aria-hidden="true">↗</span></span>`;
+  const pendingLabel = product.id === "kinujo-hair-dryer" ? "提携審査中" : "リンク設定予定";
+  return `<span class="product-link is-pending" aria-disabled="true">${pendingLabel} <span aria-hidden="true">↗</span></span>`;
 }
 
 function productCard(product, compact = false) {
@@ -17,7 +18,7 @@ function productCard(product, compact = false) {
   const hasAffiliateLink = product.affiliate_url && product.affiliate_url !== "TODO_A8_LINK" && product.affiliate_url.startsWith("https://");
   return `<article class="product-card tone-${safeText(product.accent)}${compact ? " compact-product" : ""}" data-product-id="${safeText(product.id)}">
     <div class="product-art" aria-hidden="true"><div class="product-shape shape-${safeText(product.accent)}"></div><span class="art-product-kind">${kind}</span><span class="art-product-caption">商品画像は許諾確認後に掲載</span></div>
-    <div class="product-content"><div class="product-kicker"><span>${safeText(product.brand)} · ${safeText(categoryNames[product.category])}</span><span class="pr-badge">${hasAffiliateLink ? "PR" : "リンク準備中"}</span></div><h3>${safeText(product.name)}</h3><div class="price">¥${yen.format(product.price_jpy)}<small>税込・掲載価格</small></div><p class="checked">価格確認日：${priceDate(product.price_checked_at)}</p><p class="product-price-note">${safeText(product.price_note)}</p><ul class="spec-list">${specs}</ul><p class="for-whom"><b>選ぶ目安</b>${safeText(product.target)}</p>${cautions}${purchaseAction(product)}</div>
+    <div class="product-content"><div class="product-kicker"><span>${safeText(product.brand)} · ${safeText(categoryNames[product.category])}</span><span class="pr-badge">${hasAffiliateLink ? "PR" : product.id === "kinujo-hair-dryer" ? "審査中" : "リンク準備中"}</span></div><h3>${safeText(product.name)}</h3><div class="price">¥${yen.format(product.price_jpy)}<small>税込・掲載価格</small></div><p class="checked">価格確認日：${priceDate(product.price_checked_at)}</p><p class="product-price-note">${safeText(product.price_note)}</p><ul class="spec-list">${specs}</ul><p class="for-whom"><b>選ぶ目安</b>${safeText(product.target)}</p>${cautions}${purchaseAction(product)}</div>
   </article>`;
 }
 
