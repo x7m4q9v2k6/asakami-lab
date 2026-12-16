@@ -88,6 +88,7 @@ function tags(attribute, prefix, fields) {
   return Object.entries(fields).map(([k,v]) => '  <meta '+attribute+'="'+prefix+':'+k+'" content="'+safeText(v)+'">').join("\n");
 }
 insert("seo", [
+  '  <meta name="google-site-verification" content="AcBTZFGqrAnVmt1t53BOQZk2kjlAWJAsrwlpvW9jexs" />',
   '  <title>'+title+'</title>',
   '  <meta name="description" content="'+description+'">',
   '  <link rel="canonical" href="'+url+'">',
