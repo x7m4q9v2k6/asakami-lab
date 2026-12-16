@@ -11,13 +11,39 @@ function purchaseAction(product) {
   return `<span class="product-link is-pending" aria-disabled="true">${pendingLabel} <span aria-hidden="true">↗</span></span>`;
 }
 
+// A8.net 発行コード（計測画像を含めて原文のまま掲載）
+const banners = {
+  "rede-hairdry": `<a href="https://px.a8.net/svt/ejp?a8mat=4BIRAH+CPUDQY+4KJC+HXKQP" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=261215657769&wid=002&eno=01&mid=s00000021324003012000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIRAH+CPUDQY+4KJC+HXKQP" alt="">`,
+  "rede-hair-straight": `<a href="https://px.a8.net/svt/ejp?a8mat=4BIRAH+CPUDQY+4KJC+HVNAP" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261215657769&wid=002&eno=01&mid=s00000021324003003000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIRAH+CPUDQY+4KJC+HVNAP" alt="">`,
+  "emma-cocarne-hair-oil": `<a href="https://px.a8.net/svt/ejp?a8mat=4BIRAH+CPUDQY+4KJC+HI18I" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261215657767&wid=002&eno=01&mid=s00000021324002010000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIRAH+CPUDQY+4KJC+HI18I" alt="">`,
+  "sakyu-trial-set": `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ3A7+CPUDQY+63K4+5YJRM" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261215657771&wid=002&eno=01&mid=s00000027838001003000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BJ3A7+CPUDQY+63K4+5YJRM" alt="">`,
+  "ankhcross-shampoo": `<a href="https://px.a8.net/svt/ejp?a8mat=4B1BLW+CPUDQY+3J4M+6LP04" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261215657768&wid=002&eno=01&mid=s00000017313001011000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B1BLW+CPUDQY+3J4M+6LP04" alt="">`,
+  "lasana-premior-starter": `<a href="https://px.a8.net/svt/ejp?a8mat=4B1BLS+CPUDQY+10L0+6LP03" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261215657772&wid=002&eno=01&mid=s00000001148021011000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4B1BLS+CPUDQY+10L0+6LP03" alt="">`,
+};
+
 function productCard(product, compact = false) {
   const specs = product.specs.map((spec) => `<li>${safeText(spec)}</li>`).join("");
   const cautions = product.cautions.length ? `<p class="caution"><b>確認事項</b>${product.cautions.map(safeText).join("・")}</p>` : "";
   const kind = product.category === "hair-oil" ? "HAIR OIL" : product.category === "shampoo" ? "SHAMPOO" : product.category === "haircare-set" ? "HAIR CARE SET" : product.category === "iron" ? "HAIR IRON" : "HAIR DRYER";
+  const banner = banners[product.id];
+  const art = banner
+    ? `<div class="product-banner">${banner}</div>`
+    : `<div class="product-art" aria-hidden="true"><div class="product-shape shape-${safeText(product.accent)}"></div><span class="art-product-kind">${kind}</span><span class="art-product-caption">商品画像は許諾確認後に掲載</span></div>`;
   const hasAffiliateLink = product.affiliate_url && product.affiliate_url !== "TODO_A8_LINK" && product.affiliate_url.startsWith("https://");
   return `<article class="product-card tone-${safeText(product.accent)}${compact ? " compact-product" : ""}" data-product-id="${safeText(product.id)}">
-    <div class="product-art" aria-hidden="true"><div class="product-shape shape-${safeText(product.accent)}"></div><span class="art-product-kind">${kind}</span><span class="art-product-caption">商品画像は許諾確認後に掲載</span></div>
+    ${art}
     <div class="product-content"><div class="product-kicker"><span>${safeText(product.brand)} · ${safeText(categoryNames[product.category])}</span><span class="pr-badge">${hasAffiliateLink ? "PR" : product.id === "kinujo-hair-dryer" ? "審査中" : "リンク準備中"}</span></div><h3>${safeText(product.name)}</h3><div class="price">¥${yen.format(product.price_jpy)}<small>税込・掲載価格</small></div><p class="checked">価格確認日：${priceDate(product.price_checked_at)}</p><p class="product-price-note">${safeText(product.price_note)}</p><ul class="spec-list">${specs}</ul><p class="for-whom"><b>選ぶ目安</b>${safeText(product.target)}</p>${cautions}${purchaseAction(product)}</div>
   </article>`;
 }
