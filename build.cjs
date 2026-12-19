@@ -12,6 +12,9 @@ function purchaseAction(product) {
 
 // A8.net 発行コード（計測画像を含めて原文のまま掲載）
 const banners = {
+  "myhoney-remedy-shampoo": `<a href="https://px.a8.net/svt/ejp?a8mat=4BIUFO+BE2HLE+3POS+62ENL" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=260112597911&wid=001&eno=01&mid=s00000017326001&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIUFO+BE2HLE+3POS+62ENL" alt="">`,
   "87saku-hair-dryer": `<a href="https://px.a8.net/svt/ejp?a8mat=4BIS30+47GZM+5LDG+1UKPU1" rel="nofollow"><img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261216974626&wid=001&eno=01&mid=s00000027666001&mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIS30+47GZM+5LDG+1UKPU1" alt="">`,
   "hahonico-microfiber-oil": `<a href="https://px.a8.net/svt/ejp?a8mat=4BIS30+IGGJ6+2ZJE+1UDBEA" rel="nofollow"><img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261216974623&wid=001&eno=01&mid=s00000013937001&mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIS30+IGGJ6+2ZJE+1UDBEA" alt="">`,
   "rede-hairdry": `<a href="https://px.a8.net/svt/ejp?a8mat=4BIRAH+CPUDQY+4KJC+HXKQP" rel="nofollow">
