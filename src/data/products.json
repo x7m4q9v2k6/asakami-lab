@@ -179,6 +179,21 @@
       "concerns": ["change-shampoo"],
       "accent": "sage",
       "affiliate_url": "https://px.a8.net/svt/ejp?a8mat=4BIUFO+BSI33M+3LYW+5YJRM"
+    },
+    {
+      "id": "lupilina-heat-brush",
+      "name": "Lupilina プラズマイオン ヒートブラシ",
+      "brand": "Lupilina",
+      "category": "iron",
+      "price_jpy": 11999,
+      "price_checked_at": "2026-12-26",
+      "price_note": "税込。販売価格11,999円／通常価格13,999円（2026年12月26日に公式ページで確認）。最新価格はリンク先でご確認ください。",
+      "specs": ["温度 130〜230℃・11段階（10℃刻み）", "重さ 約330g（通常サイズ）", "本体サイズ 約250×59mm", "海外対応 AC100〜240V"],
+      "target": "挟むアイロンではなく、とかすタイプで朝の髪を整えたい人",
+      "cautions": ["ミニサイズ（約257g・140〜200℃・4段階）とは仕様が異なります"],
+      "concerns": ["frizz"],
+      "affiliate_url": "https://px.a8.net/svt/ejp?a8mat=4BIUFO+BPIXUI+5LZ4+5YZ75",
+      "accent": "sage"
     }
   ]
 }
