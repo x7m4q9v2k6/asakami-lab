@@ -38,7 +38,11 @@
     localStorage.setItem(consentKey, value);
     banner.hidden = true;
     if (value === "granted") {
-      loadAnalytics();
+      if (window.asagamiGaLoaded) {
+        window.gtag("consent", "update", { analytics_storage: "granted" });
+      } else {
+        loadAnalytics();
+      }
     } else if (window.gtag) {
       window.gtag("consent", "update", { analytics_storage: "denied" });
     }
@@ -57,6 +61,10 @@
     },
     openSettings,
   };
+
+  document.querySelector("[data-guide-diagnosis]")?.addEventListener("click", () => {
+    window.asagamiAnalytics.track("guide_diagnosis_click", { guide: "dryer-spec-check" });
+  });
 
   acceptButton.addEventListener("click", () => setConsent("granted"));
   rejectButton.addEventListener("click", () => setConsent("denied"));

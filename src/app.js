@@ -29,11 +29,15 @@ function render() {
 }
 
 document.addEventListener("click", (event) => {
-  const link = event.target.closest(".product-link[href]");
+  const link = event.target.closest("a.product-link[href], .product-banner a[href]");
   if (!link) return;
   const card = link.closest("[data-product-id]");
   if (!card) return;
-  window.asagamiAnalytics?.track("affiliate_click", { product_id: card.dataset.productId });
+  window.asagamiAnalytics?.track("affiliate_click", {
+    product_id: card.dataset.productId,
+    placement: card.closest("#resultCards") ? "diagnosis" : "catalog",
+    link_type: link.closest(".product-banner") ? "banner" : "text",
+  });
 });
 
 document.querySelector("#resetQuiz").addEventListener("click", () => {
