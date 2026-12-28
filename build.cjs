@@ -115,12 +115,17 @@ insert("seo", [
 ].join("\n"));
 fs.writeFileSync("index.html",html);
 
-const lastmod = products.map(p => p.price_checked_at).sort().at(-1);
+const guidePath = "guides/dryer-spec-check/";
+if (!fs.readFileSync(guidePath + "index.html", "utf8").includes('rel="canonical" href="' + url + guidePath + '"')) throw Error("Check dryer guide canonical");
+const lastmod = ["2026-12-28", ...products.map(p => p.price_checked_at)].sort().at(-1);
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${url}</loc>
     <lastmod>${lastmod}</lastmod>
+  </url>
+  <url>
+    <loc>${url}${guidePath}</loc>
   </url>
 </urlset>
 `);

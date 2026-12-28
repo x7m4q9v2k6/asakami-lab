@@ -29,10 +29,11 @@ jobs:
 
       - name: Assemble public site
         run: |
-          mkdir -p dist/src/data
+          mkdir -p dist/src/data dist/guides/dryer-spec-check
           cp index.html robots.txt sitemap.xml og.png dist/
           cp src/app.js src/analytics.js src/analytics-config.js src/styles.css dist/src/
           cp src/data/products.json dist/src/data/
+          cp guides/dryer-spec-check/index.html dist/guides/dryer-spec-check/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
