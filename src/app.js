@@ -2,8 +2,34 @@ const categoryNames = { dryer: "ドライヤー", iron: "ヘアアイロン", "h
 
 function render() {
   const products = Array.from(document.querySelectorAll("#productGrid article"), card => ({card, category: card.dataset.category, concerns: card.dataset.concerns.split(" ")}));
+  const selection = document.querySelector("#reelSelection");
+  const reels = {
+    "#reel-oil": ["ヘアオイル", "emma-cocarne-hair-oil", "hahonico-microfiber-oil"],
+    "#reel-dryer": ["ドライヤー", "rede-hairdry", "87saku-hair-dryer"],
+  };
+  function showReel() {
+    const reel = reels[location.hash];
+    if (!Array.isArray(reel)) {
+      if (!selection.hidden) document.querySelector('[data-filter="all"]').click();
+      return;
+    }
+    const [title, ...ids] = reel;
+    products.forEach(({card}) => { card.hidden = !ids.includes(card.dataset.productId); });
+    document.querySelectorAll("#productFilters .active").forEach(el => el.classList.remove("active"));
+    selection.textContent = "Instagramで紹介した" + title + "２点｜全商品に戻るには「すべて」を選択";
+    selection.hidden = false;
+    document.querySelector("#products").scrollIntoView();
+  }
+  window.addEventListener("hashchange", showReel);
+  document.querySelectorAll(".reel-links a").forEach(a => a.addEventListener("click", () => {
+    if (location.hash === a.hash) showReel();
+    window.asagamiAnalytics?.track("reel_compare_click", { topic: a.hash.slice(6) });
+  }));
+  showReel();
   document.querySelectorAll("#productFilters [data-filter]").forEach((button) => button.addEventListener("click", () => {
     document.querySelectorAll("#productFilters [data-filter]").forEach((item) => item.classList.toggle("active", item === button));
+    selection.hidden = true;
+    if (Array.isArray(reels[location.hash])) history.replaceState(null, "", "#products");
     const filter = button.dataset.filter;
     products.forEach((product) => {
       const card = product.card;
@@ -16,8 +42,10 @@ function render() {
     event.preventDefault();
     const concern = new FormData(event.currentTarget).get("concern");
     window.asagamiAnalytics?.track("diagnosis_submit", { concern });
-    const selected = products.filter((product) => product.concerns.includes(concern));
-    document.querySelector("#resultReason").textContent = `${categoryNames[selected[0]?.category] ?? "該当カテゴリ"}から、掲載順に候補を表示しています。価格・内容・注意事項を比べてご検討ください。`;
+    const linked = ({card}) => Number(Boolean(card.querySelector("a.product-link[href], .product-banner a[href]")));
+    const selected = products.filter(product => product.concerns.includes(concern))
+      .sort((a, b) => linked(b) - linked(a));
+    document.querySelector("#resultReason").textContent = `${categoryNames[selected[0]?.category] ?? "該当カテゴリ"}から、販売リンクのある候補を先に表示しています。価格・内容・注意事項を比べてご検討ください。`;
     document.querySelector("#resultCards").replaceChildren(...selected.map(({card}) => {
       const copy = card.cloneNode(true);
       copy.hidden = false;
