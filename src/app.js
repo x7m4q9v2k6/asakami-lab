@@ -1,5 +1,7 @@
 const categoryNames = { dryer: "ドライヤー", iron: "ヘアアイロン", "haircare-set": "ヘアケアセット", "hair-oil": "ヘアオイル", shampoo: "シャンプー" };
 
+let comparison = null;
+
 function render() {
   const products = Array.from(document.querySelectorAll("#productGrid article"), card => ({card, category: card.dataset.category, concerns: card.dataset.concerns.split(" ")}));
   const selection = document.querySelector("#reelSelection");
@@ -7,12 +9,16 @@ function render() {
     "#reel-oil": ["ヘアオイル", "emma-cocarne-hair-oil", "hahonico-microfiber-oil"],
     "#reel-dryer": ["ドライヤー", "rede-hairdry", "87saku-hair-dryer"],
   };
+  let buttonHash = null;
   function showReel() {
+    const entry = buttonHash === location.hash ? "button" : "hash";
+    buttonHash = null;
     const reel = reels[location.hash];
     if (!Array.isArray(reel)) {
       if (!selection.hidden) document.querySelector('[data-filter="all"]').click();
       return;
     }
+    comparison = { topic: location.hash.slice(6), compare_entry: entry };
     const [title, ...ids] = reel;
     products.forEach(({card}) => { card.hidden = !ids.includes(card.dataset.productId); });
     document.querySelectorAll("#productFilters .active").forEach(el => el.classList.remove("active"));
@@ -21,13 +27,17 @@ function render() {
     document.querySelector("#products").scrollIntoView();
   }
   window.addEventListener("hashchange", showReel);
-  document.querySelectorAll(".reel-links a").forEach(a => a.addEventListener("click", () => {
-    if (location.hash === a.hash) showReel();
+  document.querySelectorAll(".reel-links a").forEach(a => a.addEventListener("click", (event) => {
+    if (!event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      buttonHash = a.hash;
+      if (location.hash === a.hash) showReel();
+    }
     window.asagamiAnalytics?.track("reel_compare_click", { topic: a.hash.slice(6) });
   }));
   showReel();
   document.querySelectorAll("#productFilters [data-filter]").forEach((button) => button.addEventListener("click", () => {
     document.querySelectorAll("#productFilters [data-filter]").forEach((item) => item.classList.toggle("active", item === button));
+    comparison = null;
     selection.hidden = true;
     if (Array.isArray(reels[location.hash])) history.replaceState(null, "", "#products");
     const filter = button.dataset.filter;
@@ -61,9 +71,11 @@ document.addEventListener("click", (event) => {
   if (!link) return;
   const card = link.closest("[data-product-id]");
   if (!card) return;
+  const context = card.closest("#productGrid") && comparison;
   window.asagamiAnalytics?.track("affiliate_click", {
     product_id: card.dataset.productId,
-    placement: card.closest("#resultCards") ? "diagnosis" : "catalog",
+    placement: context ? "reel_compare" : card.closest("#resultCards") ? "diagnosis" : "catalog",
+    ...context,
     link_type: link.closest(".product-banner") ? "banner" : "text",
   });
 });
